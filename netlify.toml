@@ -1,0 +1,21 @@
+# Static site: no build step.
+[build]
+  publish = "."
+
+# Keep the CMS out of search engines.
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Always serve the latest content after publishing from the CMS.
+[[headers]]
+  for = "/content.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Photos can be cached for a week.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0082A3">
+<meta name="robots" content="noindex, nofollow">
+<title>Hearth CMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#221B1A;--mut:#666;--line:#e6e2e0;--bg:#f6f4f2;--card:#fff;--acc:#009BBF;--lav:#ffe2d4;--ok:#127a4c;--warn:#a35a00;--bad:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:14px/1.5 "Figtree",system-ui,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.top h1{font-size:16px;margin:0 12px 0 0;display:flex;align-items:center;gap:8px}
+.top h1 i{width:22px;height:22px;border-radius:7px;background:var(--lav);border:1px solid var(--ink)}
+.status{font-size:13px;color:var(--mut);margin-right:auto}
+.status.dirty{color:var(--warn)}.status.ok{color:var(--ok)}.status.err{color:var(--bad)}
+.b{height:36px;padding:0 14px;border:1px solid var(--ink);border-radius:9px;background:#fff;font-weight:500;white-space:nowrap}
+.b:hover{background:#f2f2f7}
+.b.pri{background:var(--ink);color:#fff}.b.pri:hover{background:#000}
+.b.sm{height:30px;padding:0 10px;font-size:13px}
+.b.ghost{border-color:var(--line)}
+.b.danger{color:var(--bad);border-color:#f0c5c0}
+.b:disabled{opacity:.5;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:200px minmax(360px,520px) 1fr;min-height:0}
+.side{border-right:1px solid var(--line);background:#fff;overflow:auto;padding:12px 8px}
+.side button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:8px;background:none;font-weight:500}
+.side button:hover{background:#f3f3f8}
+.side button.on{background:var(--lav)}
+.side small{color:var(--mut);font-weight:400}
+.form{overflow:auto;padding:18px 18px 80px;border-right:1px solid var(--line)}
+.form h2{font-size:20px;margin:0 0 4px}
+.form .hint{color:var(--mut);font-size:13px;margin:0 0 18px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f>label{font-weight:600;font-size:13px}
+.f>.help{font-size:12px;color:var(--mut);margin-top:-2px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;border:1px solid #cfcfd8;border-radius:8px;padding:9px 11px;background:#fff;font-size:14px}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.row{display:flex;gap:8px;align-items:center}
+.colorrow input[type=color]{width:42px;height:38px;padding:2px;border:1px solid #cfcfd8;border-radius:8px;background:#fff}
+.tog{display:flex;gap:8px;align-items:center;font-weight:500}
+.tog input{width:18px;height:18px}
+.imgs{display:grid;gap:8px;padding:10px;border:1px dashed #c8c8d4;border-radius:10px;background:#fafaff}
+.irow{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center}
+.irow .th{width:56px;height:42px;border-radius:6px;background:#eceaf8 center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;color:var(--mut)}
+.irow .acts{display:flex;gap:4px}
+.ib{width:30px;height:30px;border:1px solid var(--line);border-radius:7px;background:#fff;display:grid;place-items:center;font-size:14px;line-height:1}
+.ib:hover{background:#f2f2f7}
+.pend{font-size:11px;color:var(--warn)}
+.list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;background:#fff}
+.item>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-weight:600}
+.item>summary::-webkit-details-marker{display:none}
+.item>summary .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item>summary::before{content:"▸";color:var(--mut);transition:transform .2s}
+.item[open]>summary::before{transform:rotate(90deg)}
+.item>.in{padding:4px 14px 14px;border-top:1px solid var(--line)}
+.list .item .item{background:#fbfbfe}
+.addrow{display:flex;gap:8px;flex-wrap:wrap}
+.pv{display:grid;grid-template-rows:auto 1fr;min-height:0;background:#e9e9f0}
+.pvbar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.pvbar select{width:auto;max-width:280px;padding:6px 10px}
+.pvwrap{display:grid;justify-items:center;overflow:auto;padding:12px}
+.pvwrap iframe{width:100%;height:100%;min-height:600px;border:1px solid var(--line);border-radius:10px;background:#fff;transition:width .3s}
+.pvwrap.mobile iframe{width:390px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 10px}.seg button.on{background:var(--lav)}
+dialog{border:1px solid var(--ink);border-radius:14px;padding:22px;width:min(520px,94vw)}
+dialog::backdrop{background:rgba(20,20,30,.4)}
+dialog h3{margin:0 0 6px}
+dialog p{color:var(--mut);margin:0 0 14px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;transition:transform .3s;z-index:9;max-width:90vw}
+.toast.show{transform:translateX(-50%)}
+.mdhelp{font-size:12px;color:var(--mut);background:#f3f3f8;border-radius:8px;padding:8px 10px;margin-bottom:14px}
+.mdhelp code{background:#fff;padding:0 4px;border-radius:4px}
+@media (max-width:1100px){.layout{grid-template-columns:170px 1fr}.pv{display:none}.pv.force{display:grid;position:fixed;inset:56px 0 0 0;z-index:5}}
+@media (max-width:640px){.layout{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}.side button{width:auto;white-space:nowrap}.side small{display:none}body{height:auto;overflow:auto}.form{overflow:visible}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><i></i>Hearth CMS</h1>
+  <span class="status" id="status">Loaded</span>
+  <button class="b ghost sm" id="pvToggle" title="Show preview">Preview</button>
+  <button class="b ghost" id="discard" title="Throw away unpublished edits">Discard draft</button>
+  <button class="b" id="download">Download content.js</button>
+  <button class="b" id="ghBtn">GitHub settings</button>
+  <button class="b pri" id="publish">Publish</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Sections"></nav>
+  <section class="form" id="form"></section>
+  <section class="pv" id="pv">
+    <div class="pvbar">
+      <select id="route" aria-label="Preview page"></select>
+      <span class="seg"><button class="on" data-dev="desktop">Desktop</button><button data-dev="mobile">Mobile</button></span>
+      <button class="b sm ghost" id="reload">Reload</button>
+    </div>
+    <div class="pvwrap" id="pvwrap"><iframe id="frame" src="index.html" title="Site preview"></iframe></div>
+  </section>
+</div>
+
+<dialog id="gh">
+  <h3>Connect GitHub</h3>
+  <p>Publishing commits <b>content.js</b> (and any images you uploaded) to your repo. Netlify sees the commit and redeploys in about a minute. Your token is stored only in this browser.</p>
+  <div class="f"><label for="ghOwner">GitHub username or organisation</label><input type="text" id="ghOwner" placeholder="your-github-username"></div>
+  <div class="f"><label for="ghRepo">Repository name</label><input type="text" id="ghRepo" placeholder="hearth"></div>
+  <div class="f"><label for="ghBranch">Branch</label><input type="text" id="ghBranch" placeholder="main"></div>
+  <div class="f"><label for="ghDir">Folder in the repo (leave empty if the site is at the root)</label><input type="text" id="ghDir" placeholder=""></div>
+  <div class="f"><label for="ghToken">Fine-grained personal access token</label><input type="text" id="ghToken" placeholder="github_pat_…" autocomplete="off">
+    <span class="help">GitHub → Settings → Developer settings → Fine-grained tokens → only this repo → Repository permissions → Contents: Read and write.</span></div>
+  <div class="row" style="justify-content:flex-end;gap:8px"><button class="b ghost" id="ghForget">Forget token</button><button class="b" id="ghTest">Test</button><button class="b pri" id="ghSave">Save</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="content.js"></script>
+<script>
+{
+/* ================= state ================= */
+const LS_DRAFT='hearth-cms-draft-v1',LS_GH='hearth-cms-github-v1';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const PUBLISHED=window.SITE?clone(window.SITE):null;
+let data=null,dirty=false,current='brand';
+const pending={};                       // path -> dataURL of uploaded images not yet committed
+try{const d=localStorage.getItem(LS_DRAFT);if(d){data=JSON.parse(d);dirty=true}}catch(e){}
+if(!data)data=clone(PUBLISHED||{});
+const $=s=>document.querySelector(s);
+const toast=(m,ms=2600)=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms)};
+const setStatus=(m,c='')=>{const s=$('#status');s.textContent=m;s.className='status '+c};
+const slugify=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'project';
+const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const set=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(a[k]==null||typeof a[k]!=='object')a[k]={};a=a[k]});a[ks.at(-1)]=v};
+
+/* ================= schema =================
+   types: text, textarea, md (textarea with formatting), color, select, bool, number,
+          images (list of urls/paths), gallery (list of {src,alt}), list (array of objects) */
+const RESERVED=['home','work','about','contact','notfound','admin'];
+const ICONS_SOC=['instagram','tiktok','whatsapp','facebook','x','youtube','linkedin'];
+const SECTIONS=[
+ {id:'brand',title:'Brand & booking',route:'top',hint:'Name, WhatsApp booking number and image transitions.',fields:[
+  {k:'brand.name',t:'text',l:'Brand name (also the giant wordmark)'},
+  {k:'brand.tagline',t:'text',l:'Tagline'},
+  {k:'brand.whatsapp',t:'text',l:'WhatsApp number for bookings',h:'Include the country code, e.g. 2348012345678 or +234 801 234 5678. Leave empty to turn booking off.'},
+  {k:'brand.bookLabel',t:'text',l:'Navigation button text'},
+  {k:'brand.title',t:'text',l:'Browser tab title'},
+  {k:'brand.description',t:'textarea',l:'Search engine description'},
+  {k:'brand.transition.style',t:'select',l:'Image transition style',o:['fade','zoom','none'],h:'Used wherever an image list has 2 or more images.'},
+  {k:'brand.transition.interval',t:'number',l:'Time per image (milliseconds)'}]},
+ {id:'hero',title:'Hero',route:'top',fields:[
+  {k:'hero.images',t:'images',l:'Hero images',h:'Wide or tall photos both work. 2+ images transition.'},
+  {k:'hero.headline',t:'textarea',l:'Headline'},{k:'hero.sub',t:'md',l:'Sub-text'},{k:'hero.cta',t:'text',l:'Button text'},
+  {k:'hero.imagePosition',t:'text',l:'Image focus point',h:'Which part of the photo stays in view: "50% 42%" = centre, slightly above middle. First number left→right, second top→bottom.'}]},
+ {id:'about',title:'About & journey',route:'about',fields:[
+  {k:'about.statement',t:'textarea',l:'Big statement (reveals word by word on scroll)'},
+  {k:'about.rows',t:'list',l:'Image + text rows',title:x=>x.heading,item:[
+    {k:'image',t:'images',l:'Image(s)'},{k:'side',t:'select',l:'Image side',o:['left','right']},
+    {k:'eyebrow',t:'text',l:'Small label'},{k:'heading',t:'text',l:'Heading'},{k:'text',t:'md',l:'Text',rows:8}],
+   make:()=>({image:[],side:'left',eyebrow:'',heading:'New row',text:''})},
+  {k:'about.stagesEyebrow',t:'text',l:'Journey: small label'},
+  {k:'about.stagesHeading',t:'text',l:'Journey: heading'},
+  {k:'about.stagesText',t:'md',l:'Journey: text'},
+  {k:'about.stagesButton',t:'text',l:'Journey: button text'},
+  {k:'about.stages',t:'list',l:'Journey steps (numbered automatically, up to 4 look best)',title:x=>x.title,item:[{k:'tag',t:'text',l:'Time tag',h:'e.g. From 12 weeks'},{k:'title',t:'text',l:'Title'},{k:'text',t:'md',l:'Text'}],make:()=>({tag:'',title:'New step',text:''})}]},
+ {id:'letter',title:'Letter to moms',route:'letter',hint:'The envelope opens on hover and the letter writes itself in handwriting.',fields:[
+  {k:'letter.eyebrow',t:'text',l:'Small label'},{k:'letter.heading',t:'text',l:'Heading'},{k:'letter.hint',t:'text',l:'Hint under the heading'},
+  {k:'letter.body',t:'textarea',l:'Letter (start with “Dear mom,”; leave a blank line between paragraphs)',rows:14},
+  {k:'letter.signoff',t:'text',l:'Sign off'},{k:'letter.signature',t:'text',l:'Signature'}]},
+ {id:'services',title:'Services & prices',route:'services',hint:'Add, edit, reorder or delete categories and treatments. Each treatment gets its own Book button.',fields:[
+  {k:'services.label',t:'text',l:'Small label'},{k:'services.heading',t:'text',l:'Heading'},{k:'services.text',t:'md',l:'Intro text'},
+  {k:'services.categories',t:'list',l:'Categories',big:true,title:x=>`${x.name} (${(x.treatments||[]).length})`,item:[
+    {k:'name',t:'text',l:'Category name (card title)'},{k:'intro',t:'md',l:'Description (shows when the card opens)'},{k:'images',t:'images',l:'Card photo',h:'The first image is used.'},
+    {k:'imagePosition',t:'text',l:'Photo focus point',h:'e.g. 50% 40%'},{k:'tint',t:'color',l:'Card tint colour'},
+    {k:'treatments',t:'list',l:'Treatments (used in the booking form)',title:x=>`${x.name} — ${x.price||'no price'}`,item:[
+      {k:'name',t:'text',l:'Treatment name'},{k:'duration',t:'text',l:'Duration',h:'e.g. 60 min'},{k:'price',t:'text',l:'Price',h:'e.g. ₦45,000 or From ₦30,000'},{k:'note',t:'text',l:'Small note (optional)'}],
+     make:()=>({name:'New treatment',duration:'60 min',price:'',note:''})}],
+   make:()=>({name:'New category',intro:'',images:[],imagePosition:'50% 50%',tint:'#0082A3',cta:'Book now',treatments:[]})},
+  {k:'services.safety',t:'textarea',l:'Safety note under the cards'}]},
+ {id:'pricing',title:'Pricing',route:'pricing',hint:'Membership plans with a two-option billing switch. Turn on "Featured" for the dark highlighted card.',fields:[
+  {k:'pricing.label',t:'text',l:'Small label'},{k:'pricing.heading',t:'text',l:'Heading'},{k:'pricing.text',t:'md',l:'Text'},
+  {k:'pricing.optionA',t:'text',l:'Switch option 1',h:'e.g. Monthly'},{k:'pricing.optionB',t:'text',l:'Switch option 2',h:'e.g. Quarterly'},{k:'pricing.badge',t:'text',l:'Badge next to the switch (optional)'},
+  {k:'pricing.plans',t:'list',l:'Plans',big:true,title:x=>`${x.name}${x.featured?' ★':''} — ${x.priceA}`,item:[
+    {k:'audience',t:'text',l:'Who it\'s for'},{k:'name',t:'text',l:'Plan name'},{k:'description',t:'md',l:'Description'},
+    {k:'priceA',t:'text',l:'Price — option 1'},{k:'priceB',t:'text',l:'Price — option 2'},{k:'period',t:'text',l:'Period',h:'e.g. /month'},
+    {k:'noteA',t:'text',l:'Note — option 1'},{k:'noteB',t:'text',l:'Note — option 2'},
+    {k:'featured',t:'bool',l:'Featured (dark card)'},{k:'badge',t:'text',l:'Badge (optional)',h:'e.g. Most popular'},
+    {k:'button',t:'text',l:'Button text'},{k:'fine',t:'text',l:'Small print under the button'},
+    {k:'featuresTitle',t:'text',l:'Features title'},{k:'features',t:'strings',l:'Features (one per line)'}],
+   make:()=>({audience:'',name:'New plan',description:'',priceA:'',priceB:'',period:'/month',noteA:'Billed monthly',noteB:'',featured:false,badge:'',button:'Get started',fine:'',featuresTitle:"What's included",features:[]})}]},
+ {id:'footer',title:'Footer & contact',route:'contact',fields:[
+  {k:'footer.heading',t:'text',l:'Big heading (last word turns orange)'},{k:'footer.text',t:'md',l:'Text'},
+  {k:'footer.address',t:'textarea',l:'Address'},{k:'footer.hours',t:'textarea',l:'Opening hours (one per line)'},
+  {k:'footer.email',t:'text',l:'Email'},{k:'footer.phone',t:'text',l:'Phone (optional)'},
+  {k:'footer.socials',t:'list',l:'Social links',title:x=>`${x.label}${x.url?'':' — no link (hidden)'}`,item:[{k:'label',t:'text',l:'Name'},{k:'icon',t:'select',l:'Icon',o:ICONS_SOC},{k:'url',t:'text',l:'Link (https://…)'}],make:()=>({label:'Instagram',icon:'instagram',url:''})},
+  {k:'footer.copyright',t:'text',l:'Copyright line'}]}
+];
+
+/* ================= form rendering ================= */
+const h=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!==undefined&&v!==false)e.setAttribute(k,v===true?'':v)}kids.flat().forEach(c=>c!=null&&e.append(c.nodeType?c:document.createTextNode(c)));return e};
+let uid=0;
+function field(obj,f,onRoute){
+  const id='f'+(++uid),val=get(obj,f.k);
+  const wrap=h('div',{class:'f'});
+  const lab=h('label',{for:id},f.l);
+  const change=v=>{set(obj,f.k,v);changed()};
+  if(f.t==='bool'){const c=h('input',{type:'checkbox',id});c.checked=!!val;c.onchange=()=>change(c.checked);wrap.append(h('label',{class:'tog'},c,f.l))}
+  else if(f.t==='text'||f.t==='number'){const i=h('input',{type:f.t==='number'?'number':'text',id,value:val??''});i.oninput=()=>change(f.t==='number'?+i.value:i.value);wrap.append(lab,i)}
+  else if(f.t==='slug'){const i=h('input',{type:'text',id,value:val??''});const msg=h('span',{class:'help'},f.h);
+    i.onchange=()=>{let v=slugify(i.value);const others=data.projects.filter(p=>p!==obj).map(p=>p.id);while(RESERVED.includes(v)||others.includes(v))v+='-2';i.value=v;change(v);onRoute&&onRoute(v)};
+    wrap.append(lab,i,msg);return wrap}
+  else if(f.t==='textarea'||f.t==='md'){const i=h('textarea',{id,rows:f.rows||4});i.value=val??'';i.oninput=()=>change(i.value);wrap.append(lab,i)}
+  else if(f.t==='select'){const s=h('select',{id},...f.o.map(o=>h('option',{value:o},o)));s.value=val??f.o[0];s.onchange=()=>change(s.value);wrap.append(lab,s)}
+  else if(f.t==='color'){const i=h('input',{type:'text',id,value:val||''}),c=h('input',{type:'color',value:/^#[0-9a-f]{6}$/i.test(val)?val:'#ffffff','aria-label':f.l+' picker'});
+    i.oninput=()=>{change(i.value);if(/^#[0-9a-f]{6}$/i.test(i.value))c.value=i.value};c.oninput=()=>{i.value=c.value;change(c.value)};wrap.append(lab,h('div',{class:'row colorrow'},c,i))}
+  else if(f.t==='strings'){const i=h('textarea',{id,rows:6});i.value=(val||[]).join('\n');i.oninput=()=>change(i.value.split('\n').map(x=>x.trim()).filter(Boolean));wrap.append(lab,i)}
+  else if(f.t==='images')wrap.append(lab,imageList(obj,f.k,false));
+  else if(f.t==='gallery')wrap.append(lab,imageList(obj,f.k,true));
+  else if(f.t==='list')wrap.append(lab,listEditor(obj,f,onRoute));
+  if(f.h&&f.t!=='slug')wrap.append(h('span',{class:'help'},f.h));
+  return wrap;
+}
+const resolve=src=>pending[src]||src;
+function imageList(obj,key,withAlt){
+  if(!Array.isArray(get(obj,key)))set(obj,key,[]);
+  const box=h('div',{class:'imgs'});
+  const draw=()=>{const arr=get(obj,key);box.innerHTML='';
+    if(!arr.length)box.append(h('div',{class:'help'},'No images — the site shows a placeholder here.'));
+    arr.forEach((it,i)=>{const src=withAlt?it.src:it;
+      const th=h('div',{class:'th'});if(src){th.style.backgroundImage=`url("${resolve(src).replace(/"/g,'%22')}")`}else th.textContent='empty';
+      const inp=h('input',{type:'text',value:src||'',placeholder:'https://…  or  images/photo.jpg','aria-label':'Image '+(i+1)});
+      inp.onchange=()=>{withAlt?arr[i].src=inp.value.trim():arr[i]=inp.value.trim();changed();draw()};
+      const acts=h('div',{class:'acts'},
+        h('button',{class:'ib',title:'Move up','aria-label':'Move up',onclick:()=>{if(i){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];changed();draw()}}},'↑'),
+        h('button',{class:'ib',title:'Move down','aria-label':'Move down',onclick:()=>{if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];changed();draw()}}},'↓'),
+        h('button',{class:'ib',title:'Remove','aria-label':'Remove image',onclick:()=>{arr.splice(i,1);changed();draw()}},'✕'));
+      const col=h('div',{},inp);
+      if(withAlt){const alt=h('input',{type:'text',value:it.alt||'',placeholder:'Description (alt text)','aria-label':'Alt text',style:'margin-top:6px'});alt.oninput=()=>{arr[i].alt=alt.value;changed()};col.append(alt)}
+      if(pending[src])col.append(h('div',{class:'pend'},'Uploaded here — will be added to your repo when you Publish'));
+      box.append(h('div',{class:'irow'},th,col,acts))});
+    const file=h('input',{type:'file',accept:'image/png,image/jpeg,image/gif,image/webp,image/svg+xml',multiple:true,hidden:true});
+    file.onchange=async()=>{for(const fl of file.files){const p=await addUpload(fl);arr.push(withAlt?{src:p,alt:''}:p)}changed();draw()};
+    box.append(h('div',{class:'addrow'},
+      h('button',{class:'b sm',onclick:()=>{arr.push(withAlt?{src:'',alt:''}:'');draw();box.querySelectorAll('input[type=text]')[withAlt?arr.length*2-2:arr.length-1]?.focus()}},'+ Add image link'),
+      h('button',{class:'b sm',onclick:()=>file.click()},'⬆ Upload image'),file));
+  };
+  draw();return box;
+}
+function addUpload(fl){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const ext=(fl.name.split('.').pop()||'png').toLowerCase();
+  const path=`images/${slugify(fl.name.replace(/\.[^.]+$/,''))}-${Date.now().toString(36)}.${ext}`;pending[path]=r.result;
+  if(fl.size>1.5e6)toast('Tip: that image is over 1.5 MB — compress it for faster loading.',4000);res(path)};r.onerror=rej;r.readAsDataURL(fl)})}
+function listEditor(obj,f,onRoute){
+  if(!Array.isArray(get(obj,f.k)))set(obj,f.k,[]);
+  const box=h('div',{class:'list'});
+  const draw=(openIdx)=>{const arr=get(obj,f.k);box.innerHTML='';
+    arr.forEach((it,i)=>{
+      const det=h('details',{class:'item'});if(i===openIdx)det.open=true;
+      const t=h('span',{class:'t'},f.title(it)||'Item');
+      let delArm=0;const del=h('button',{class:'b sm danger',onclick:e=>{e.preventDefault();if(!delArm){delArm=1;del.textContent='Confirm delete';setTimeout(()=>{delArm=0;del.textContent='Delete'},3000);return}arr.splice(i,1);changed();draw()}},'Delete');
+      det.append(h('summary',{},t,
+        h('button',{class:'ib',title:'Move up','aria-label':'Move up',onclick:e=>{e.preventDefault();if(i){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];changed();draw(i-1)}}},'↑'),
+        h('button',{class:'ib',title:'Move down','aria-label':'Move down',onclick:e=>{e.preventDefault();if(i<arr.length-1){[arr[i+1],arr[i]]=[arr[i],arr[i+1]];changed();draw(i+1)}}},'↓'),
+        h('button',{class:'ib',title:'Duplicate','aria-label':'Duplicate',onclick:e=>{e.preventDefault();const c=clone(it);if('id'in c)c.id=uniqueId(slugify((c.cardTitle||c.title)+'-copy'));arr.splice(i+1,0,c);changed();draw(i+1)}},'⧉'),del));
+      det.addEventListener('toggle',()=>{if(det.open&&f.routeOf)onRoute&&onRoute(f.routeOf(it))});
+      const inner=h('div',{class:'in'});
+      if(f.item.some(x=>x.t==='md'))inner.append(mdHelp());
+      f.item.forEach(sf=>{const el=field(it,sf,v=>{t.textContent=f.title(it);onRoute&&onRoute(v)});inner.append(el);el.addEventListener('input',()=>t.textContent=f.title(it)||'Item')});
+      det.append(inner);box.append(det)});
+    box.append(h('div',{class:'addrow'},h('button',{class:'b sm',onclick:()=>{const n=f.make();if('id'in n){n.id=uniqueId(slugify(n.title))}arr.push(n);changed();draw(arr.length-1);if(f.routeOf)onRoute&&onRoute(n.id)}},'+ Add '+(f.big?(f.k==='pricing.plans'?'plan':'category'):'item'))));
+  };
+  draw();return box;
+}
+const uniqueId=base=>base;
+const mdHelp=()=>{const d=h('div',{class:'mdhelp'});d.innerHTML='Formatting: <code>**bold**</code> <code>*italic*</code> <code>[link](https://…)</code>. Blank line = new paragraph.';return d};
+
+function renderSide(){const s=$('#side');s.innerHTML='';SECTIONS.forEach(sec=>{const n=sec.id==='services'?(data.services.categories||[]).length:'';
+  s.append(h('button',{class:sec.id===current?'on':'',onclick:()=>{current=sec.id;renderSide();renderForm();goRoute(sec.route)}},sec.title,n!==''?h('small',{},String(n)):null))})}
+function renderForm(){const sec=SECTIONS.find(s=>s.id===current),f=$('#form');f.innerHTML='';
+  f.append(h('h2',{},sec.title),h('p',{class:'hint'},sec.hint||'Changes show in the preview straight away and are kept as a draft in this browser until you publish.'));
+  if(sec.fields.some(x=>x.t==='md'))f.append(mdHelp());
+  sec.fields.forEach(fd=>f.append(field(data,fd,goRoute)));f.scrollTop=0}
+
+/* ================= preview ================= */
+const frame=$('#frame');
+let routeNow='top';
+function routes(){const r=$('#route'),v=r.value||routeNow;r.innerHTML='';
+  [['top','Hero'],['about','About'],['journey','Journey'],['services','Services'],['pricing','Pricing'],['letter','Letter'],['contact','Footer & contact']].forEach(([k,l])=>r.append(h('option',{value:k},l)));
+  r.value=[...r.options].some(o=>o.value===v)?v:'top'}
+function withUploads(o){let s=JSON.stringify(o);for(const[p,u]of Object.entries(pending))s=s.split(JSON.stringify(p)).join(JSON.stringify(u));return JSON.parse(s)}
+function sendPreview(){try{frame.contentWindow.postMessage({type:'site-preview',site:withUploads(data),route:routeNow},'*')}catch(e){}}
+function goRoute(r){if(!r)return;routeNow=r;routes();$('#route').value=r;sendPreview()}
+frame.addEventListener('load',()=>setTimeout(sendPreview,60));
+$('#route').onchange=e=>goRoute(e.target.value);
+$('#reload').onclick=()=>{frame.src='index.html'};
+document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-dev]').forEach(x=>x.classList.toggle('on',x===b));$('#pvwrap').classList.toggle('mobile',b.dataset.dev==='mobile')});
+$('#pvToggle').onclick=()=>$('#pv').classList.toggle('force');
+
+let pvT;
+function changed(){dirty=true;setStatus('Unpublished changes (draft saved in this browser)','dirty');
+  try{localStorage.setItem(LS_DRAFT,JSON.stringify(data))}catch(e){}
+  clearTimeout(pvT);pvT=setTimeout(()=>{routes();sendPreview();if(current==='services')renderSideCount()},250)}
+const renderSideCount=()=>{const b=[...$('#side').children].find(x=>x.textContent.startsWith('Services'));if(b)b.querySelector('small').textContent=String(data.services.categories.length)};
+
+/* ================= output ================= */
+function contentJs(){return `/* =====================================================================
+   HEARTH — SITE CONTENT (edited by admin.html, or by hand)
+   Images: a path in this repo (images/photo.jpg) or a full https:// link.
+   An image list with 2+ images cross-fades automatically.
+   Text supports **bold**, *italic* and [links](https://...).
+   Last saved: ${new Date().toLocaleString()}
+   ===================================================================== */
+window.SITE = ${JSON.stringify(data,null,2)};
+`}
+function validate(){return true}
+function dl(name,href){const a=h('a',{href,download:name});document.body.append(a);a.click();a.remove()}
+$('#download').onclick=()=>{if(!validate())return;
+  dl('content.js',URL.createObjectURL(new Blob([contentJs()],{type:'text/javascript'})));
+  const ups=Object.entries(pending).filter(([p])=>JSON.stringify(data).includes(JSON.stringify(p)));
+  ups.forEach(([p,u],i)=>setTimeout(()=>dl(p.split('/').pop(),u),300*(i+1)));
+  toast(ups.length?`Downloaded content.js + ${ups.length} image(s). Put the images in your repo's images/ folder, replace content.js, then push.`:'Downloaded content.js — replace the one in your repo and push.',6000)};
+$('#discard').onclick=()=>{const b=$('#discard');if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Click again to discard';setTimeout(()=>{b.dataset.arm='';b.textContent='Discard draft'},3000);return}
+  localStorage.removeItem(LS_DRAFT);data=clone(PUBLISHED);Object.keys(pending).forEach(k=>delete pending[k]);dirty=false;b.dataset.arm='';b.textContent='Discard draft';setStatus('Draft discarded — showing the published content','ok');renderSide();renderForm();routes();sendPreview()};
+
+/* ================= GitHub publishing ================= */
+const gh=()=>{try{return JSON.parse(localStorage.getItem(LS_GH))||{}}catch(e){return{}}};
+const dlg=$('#gh');
+$('#ghBtn').onclick=()=>{const c=gh();$('#ghOwner').value=c.owner||'';$('#ghRepo').value=c.repo||'';$('#ghBranch').value=c.branch||'main';$('#ghDir').value=c.dir||'';$('#ghToken').value=c.token||'';dlg.showModal()};
+const readDlg=()=>({owner:$('#ghOwner').value.trim(),repo:$('#ghRepo').value.trim(),branch:$('#ghBranch').value.trim()||'main',dir:$('#ghDir').value.trim().replace(/^\/|\/$/g,''),token:$('#ghToken').value.trim()});
+$('#ghSave').onclick=()=>{localStorage.setItem(LS_GH,JSON.stringify(readDlg()));dlg.close();toast('GitHub settings saved in this browser.')};
+$('#ghForget').onclick=()=>{const c=readDlg();c.token='';$('#ghToken').value='';localStorage.setItem(LS_GH,JSON.stringify(c));toast('Token removed from this browser.')};
+$('#ghTest').onclick=async()=>{const c=readDlg();try{const r=await api(c,'GET',`/repos/${c.owner}/${c.repo}`);toast(r.permissions&&r.permissions.push===false?'Connected, but this token cannot write to the repo.':'Connected to '+r.full_name+' ✓',4000)}catch(e){toast('Could not connect: '+e.message,5000)}};
+async function api(c,method,path,body){const r=await fetch('https://api.github.com'+path,{method,headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:body?JSON.stringify(body):undefined});
+  if(r.status===404&&method==='GET'&&path.includes('/contents/'))return null;
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||('HTTP '+r.status));return j}
+const b64=s=>{const bytes=new TextEncoder().encode(s);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(bin)};
+async function putFile(c,path,base64,msg){const full=(c.dir?c.dir+'/':'')+path;const enc=full.split('/').map(encodeURIComponent).join('/');
+  const cur=await api(c,'GET',`/repos/${c.owner}/${c.repo}/contents/${enc}?ref=${encodeURIComponent(c.branch)}`);
+  return api(c,'PUT',`/repos/${c.owner}/${c.repo}/contents/${enc}`,{message:msg,content:base64,branch:c.branch,...(cur&&cur.sha?{sha:cur.sha}:{})})}
+$('#publish').onclick=async()=>{
+  if(!validate())return;const c=gh();
+  if(!c.owner||!c.repo||!c.token){toast('Connect GitHub first (or use Download content.js).',4000);$('#ghBtn').click();return}
+  const btn=$('#publish');btn.disabled=true;
+  try{
+    const used=Object.entries(pending).filter(([p])=>JSON.stringify(data).includes(JSON.stringify(p)));
+    for(const[i,[p,u]]of used.entries()){setStatus(`Uploading image ${i+1} of ${used.length}…`);await putFile(c,p,u.split(',')[1],'CMS: add '+p);delete pending[p]}
+    setStatus('Publishing content…');await putFile(c,'content.js',b64(contentJs()),'CMS: update site content');
+    localStorage.removeItem(LS_DRAFT);dirty=false;setStatus('Published ✓ — Netlify will redeploy in about a minute','ok');toast('Published to GitHub. Your site updates after Netlify redeploys.',5000);renderForm();
+  }catch(e){setStatus('Publish failed: '+e.message,'err');toast('Publish failed: '+e.message,6000)}
+  btn.disabled=false};
+addEventListener('beforeunload',e=>{if(Object.keys(pending).length){e.preventDefault();e.returnValue=''}});
+
+/* ================= start ================= */
+if(!PUBLISHED){$('#form').innerHTML='<p>content.js was not found. Keep admin.html in the same folder as content.js and index.html.</p>'}
+else{if(dirty)setStatus('Restored your unpublished draft','dirty');renderSide();renderForm();routes()}
+}
+</script>
+</body>
+</html>

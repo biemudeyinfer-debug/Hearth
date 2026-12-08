@@ -17,7 +17,7 @@ window.SITE = {
   },
   "hero": {
     "headline": "A wellness spa created entirely for motherhood",
-    "sub": "Care for your body and mind through pregnancy, the fourth trimester and beyond. Your baby is welcome too.",
+    "sub": "Care for your body and mind through pregnancy, after birth and beyond. Your baby is welcome too.",
     "cta": "Book your treatment",
     "images": ["images/hero-led-therapy.jpg"],
     "imagePosition": "50% 42%"
@@ -46,7 +46,7 @@ window.SITE = {
     "stagesButton": "Plan your first visit",
     "stages": [
       { "tag": "From 12 weeks", "title": "Pregnancy", "text": "Ease aches, sleep better and move with confidence as your body changes.", "color": "#F77B43" },
-      { "tag": "First 12 weeks after birth", "title": "The fourth trimester", "text": "Gentle recovery for the first weeks after birth: rest, warmth and support.", "color": "#009BBF" },
+      { "tag": "First 12 weeks after birth", "title": "After birth", "text": "Gentle recovery for the first weeks after birth: rest, warmth and support.", "color": "#009BBF" },
       { "tag": "From 6 weeks postpartum", "title": "Return to strength", "text": "Rebuild your core and pelvic floor, then your fitness, at your own pace.", "color": "#0082A3" },
       { "tag": "For as long as you need", "title": "Every day after", "text": "A place to pause, reset and feel like yourself again, for as long as you need.", "color": "#221B1A" }
     ]
@@ -68,7 +68,7 @@ window.SITE = {
           { "name": "Postnatal recovery massage", "duration": "75 min", "price": "₦50,000", "note": "" },
           { "name": "LED skin therapy", "duration": "30 min", "price": "₦25,000", "note": "Pregnancy safe settings" },
           { "name": "Mama glow facial", "duration": "45 min", "price": "₦35,000", "note": "" },
-          { "name": "Belly binding & warm compress", "duration": "45 min", "price": "₦30,000", "note": "Fourth trimester" }
+          { "name": "Belly binding & warm compress", "duration": "45 min", "price": "₦30,000", "note": "First weeks after birth" }
         ]
       },
       {
@@ -140,8 +140,8 @@ window.SITE = {
         "features": ["8 prenatal yoga classes a month", "1 prenatal massage a month", "Monthly mothers' support circle", "Birth prep breathwork session"]
       },
       {
-        "audience": "After birth",
-        "name": "Fourth Trimester",
+        "audience": "First months after birth",
+        "name": "New Mum",
         "description": "Recovery care for the first months after your baby arrives.",
         "priceA": "₦95,000",
         "priceB": "₦85,500",
@@ -150,7 +150,7 @@ window.SITE = {
         "noteB": "Billed every 3 months, save ₦28,500",
         "featured": true,
         "badge": "Most popular",
-        "button": "Choose Fourth Trimester",
+        "button": "Choose New Mum",
         "fine": "Start from 2 weeks postpartum",
         "featuresTitle": "What's included",
         "features": ["Everything in Bump", "2 postnatal recovery massages", "Pelvic floor & core restore classes", "Free crèche during every session", "1 lactation consultation"]
@@ -169,7 +169,7 @@ window.SITE = {
         "button": "Choose Hearth Circle",
         "fine": "Bring a friend free once a month",
         "featuresTitle": "What's included",
-        "features": ["Everything in Fourth Trimester", "Unlimited group classes", "1:1 counselling session every month", "Monthly LED skin therapy or facial", "Priority booking"]
+        "features": ["Everything in New Mum", "Unlimited group classes", "1:1 counselling session every month", "Monthly LED skin therapy or facial", "Priority booking"]
       }
     ]
   },
